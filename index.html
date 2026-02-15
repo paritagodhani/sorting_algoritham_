@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quick Sort & Heap Sort Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Quick Sort &amp; Heap Sort Visualizer</h1>
+      <p class="subtitle">Enter an array, choose algorithm, watch each step.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Input</h2>
+        <label for="arrayInput">Array</label>
+        <input
+          id="arrayInput"
+          type="text"
+          placeholder="e.g. 7, 2, 9, 4, 3"
+        />
+
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="quick">Quick Sort</option>
+          <option value="heap">Heap Sort</option>
+        </select>
+
+        <div id="heapTypeWrapper" style="display:none;">
+          <label for="heapType">Heap Type (for Heap Sort)</label>
+          <select id="heapType">
+            <option value="max">Max Heap (final array ascending)</option>
+            <option value="min">Min Heap (final array descending)</option>
+          </select>
+        </div>
+
+        <label for="speed">Speed</label>
+        <select id="speed">
+          <option value="300">Slow</option>
+          <option value="120" selected>Normal</option>
+          <option value="40">Fast</option>
+        </select>
+
+        <div class="btn-row">
+          <button id="btnRandom">Random Array</button>
+          <button id="btnStart" class="primary">Start Visualization</button>
+          <button id="btnReset">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Visualization</h2>
+        <div id="barsContainer" class="bars"></div>
+      </section>
+
+      <section class="card">
+        <h2>Steps</h2>
+        <div id="stepsList" class="steps-list">
+          <p class="muted">Steps will appear here after you start sorting.</p>
+        </div>
+        <div class="stats">
+          <div><strong>Comparisons:</strong> <span id="comparisons">0</span></div>
+          <div><strong>Swaps:</strong> <span id="swaps">0</span></div>
+        </div>
+      </section>
+
+      <section class="card" id="complexityCard">
+        <h2>Time &amp; Space Complexity</h2>
+        <div class="complexity">
+          <p id="complexityText"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
